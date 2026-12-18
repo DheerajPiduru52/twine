@@ -344,6 +344,11 @@ def test_fips_metadata_excludes_blake2(monkeypatch):
             id="unsupported Metadata-Version",
         ),
         pytest.param(
+            b"Metadata-Version: 2.x\nName: test-package\nVersion: 1.0.0\n",
+            "'2.x' is not a valid metadata version",
+            id="malformed Metadata-Version",
+        ),
+        pytest.param(
             b"Metadata-Version: 2.3\nName: test-package\nVersion: UNKNOWN\n",
             "'UNKNOWN' is invalid for 'version'",
             id="invalid Version",

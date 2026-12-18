@@ -1,0 +1,1 @@
+``twine check`` and ``twine upload`` now report a malformed ``Metadata-Version`` as invalid metadata instead of crashing with a traceback.

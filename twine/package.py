@@ -209,7 +209,13 @@ class PackageFile:
         # too disruptive. Drop License-File metadata entries from the data
         # sent to the package index if the declared metadata version is less
         # than 2.4.
-        if version.Version(meta.get("metadata_version", "0")) < version.Version("2.4"):
+        metadata_version = meta.get("metadata_version", "0")
+        try:
+            too_old = version.Version(metadata_version) < version.Version("2.4")
+        except version.InvalidVersion:
+            # Metadata.from_raw() below reports the malformed version
+            too_old = False
+        if too_old:
             meta.pop("license_files", None)
             # Support for metadata version 2.4 requires packaging version 24.1
             # or later. When parsing metadata with an older packaging, the
